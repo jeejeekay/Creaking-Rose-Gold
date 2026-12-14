@@ -1,0 +1,29 @@
+package net.igobyjake.creakingrosegold.effect;
+
+import net.igobyjake.creakingrosegold.config.CrgConfig;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.LivingEntity;
+
+/**
+ * Deflect: a hit from a mob or player (melee or projectile) sometimes does no damage at all, with the
+ * sound a creaking makes when you hit it while its heart protects it. The chance goes up while
+ * sneaking. Vanilla-only (same file on Fabric and NeoForge).
+ */
+public final class Deflect {
+    private Deflect() {}
+
+    /** @return true if this hit should be cancelled. Called before any damage is applied. */
+    public static boolean tryDeflect(LivingEntity victim, DamageSource source) {
+        if (!(victim.level() instanceof ServerLevel level)) return false;
+        if (source.getEntity() == null || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
+        if (!SetBonus.hasFullSet(victim)) return false;
+        double chance = CrgConfig.deflectChance * (victim.isCrouching() ? CrgConfig.sneakDeflectMultiplier : 1.0);
+        if (victim.getRandom().nextFloat() >= chance) return false;
+        level.playSound(null, victim.getX(), victim.getY(), victim.getZ(), SoundEvents.CREAKING_SWAY, SoundSource.PLAYERS, 1.0F, 1.0F);
+        return true;
+    }
+}
