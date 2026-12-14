@@ -1,7 +1,7 @@
 # Per-mod settings for the RGE sister-mod generator.
 MODS = {
  'deeprosegold': dict(
-    name='Deep Rose Gold', short='Drg', prefix='deep_rose', repo='deep-rose-gold',
+    name='Deep Rose Gold', short='Drg', prefix='deep_rose', repo='deep-rose-gold-equipment',
     desc="Upgrades Rose Gold Equipment's tools and armor to deep rose gold: echo shards, the warden's sonic boom and echolocation. Requires Rose Gold Equipment.",
     hue=172, sat=0.38,   # pastel teal
     effect='deep_rosey', effect_name='Deep Rosey', effect_desc='Answers hits with a sonic boom and hears every mob nearby',
