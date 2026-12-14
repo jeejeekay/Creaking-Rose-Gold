@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "creakingrosegold:creaking_rose_gold"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "creakingrosegold:creaking_rose_gold"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "creakingrosegold:creaking_rose_gold"
+      }
+    ]
+  }
+}
