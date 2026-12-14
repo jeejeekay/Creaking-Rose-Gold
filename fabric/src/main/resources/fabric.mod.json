@@ -16,6 +16,9 @@
     "main": [
       "net.igobyjake.creakingrosegold.creakingrosegold"
     ],
+    "client": [
+      "net.igobyjake.creakingrosegold.creakingrosegoldclient"
+    ],
     "modmenu": [
       "net.igobyjake.creakingrosegold.config.ModMenuIntegration"
     ]
