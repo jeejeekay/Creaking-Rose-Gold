@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "creakingrosegold:creaking_rose_gold_ingot",
+  "base": "rosegoldequipment:rose_golden_leggings",
+  "result": {
+    "id": "creakingrosegold:creaking_rose_golden_leggings"
+  },
+  "template": "creakingrosegold:creaking_rose_smithing_template"
+}
