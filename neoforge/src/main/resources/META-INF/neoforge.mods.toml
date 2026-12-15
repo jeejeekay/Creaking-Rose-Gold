@@ -22,7 +22,7 @@ description='''${mod_description}'''
     ordering="NONE"
     side="BOTH"
 
-# Creaking Rose Gold upgrades Rose Gold Equipment's gear, so Rose Gold Equipment must be installed.
+# Creaking Rose Gold Equipment upgrades Rose Gold Equipment's gear, so Rose Gold Equipment must be installed.
 [[dependencies.${mod_id}]]
     modId="rosegoldequipment"
     type="required"

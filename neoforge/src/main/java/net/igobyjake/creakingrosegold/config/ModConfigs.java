@@ -8,7 +8,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * NeoForge side of the settings: config/creakingrosegold-local.toml, also editable in game from
- * Mods -> Creaking Rose Gold -> Config (NeoForge draws that screen for us). Whenever the file is
+ * Mods -> Creaking Rose Gold Equipment -> Config (NeoForge draws that screen for us). Whenever the file is
  * loaded or changed, the values are copied into CrgConfig.
  */
 public final class ModConfigs {
