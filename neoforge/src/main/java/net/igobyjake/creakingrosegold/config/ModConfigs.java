@@ -23,7 +23,7 @@ public final class ModConfigs {
                 .defineInRange("deflect_chance", 0.25, 0.0, 1.0);
         SNEAK_DEFLECT_MULTIPLIER = builder.comment("The deflect chance is multiplied by this while sneaking (2 = 25% becomes 50%).").translation("creakingrosegold.configuration.sneak_deflect_multiplier")
                 .defineInRange("sneak_deflect_multiplier", 2.0, 0.0, 10.0);
-        SET_BONUS_EFFECT = builder.comment("Show the 'Creaking Rosey' effect while the full set is worn. The bonus works either way.").translation("creakingrosegold.configuration.set_bonus_effect")
+        SET_BONUS_EFFECT = builder.comment("Show the 'Creaky' effect while the full set is worn. The bonus works either way.").translation("creakingrosegold.configuration.set_bonus_effect")
                 .define("set_bonus_effect", true);
         SPEC = builder.build();
     }
