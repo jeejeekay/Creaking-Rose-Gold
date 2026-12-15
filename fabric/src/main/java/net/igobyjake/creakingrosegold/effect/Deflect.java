@@ -23,7 +23,7 @@ public final class Deflect {
     public static boolean tryDeflect(LivingEntity victim, DamageSource source) {
         if (!(victim.level() instanceof ServerLevel level)) return false;
         if (source.getEntity() == null || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
-        if (!SetBonus.hasFullSet(victim)) return false;
+        if (!SetBonus.hasFullSet(victim) && !victim.hasEffect(ModEffects.CREAKING)) return false;   // full set, or the Potion of Creaking
         double chance = CrgConfig.deflectChance * (victim.isCrouching() ? CrgConfig.sneakDeflectMultiplier : 1.0);
         if (victim.getRandom().nextFloat() >= chance) return false;
         level.playSound(null, victim.getX(), victim.getY(), victim.getZ(), SoundEvents.CREAKING_SWAY, SoundSource.PLAYERS, 1.0F, 1.0F);

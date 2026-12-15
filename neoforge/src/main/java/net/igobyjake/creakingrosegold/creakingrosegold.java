@@ -6,6 +6,9 @@ import net.igobyjake.creakingrosegold.effect.ModEffects;
 import net.igobyjake.creakingrosegold.effect.SetBonus;
 import net.igobyjake.creakingrosegold.effect.Deflect;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.Potions;
+import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 import net.igobyjake.creakingrosegold.item.ModCreativeModeTabs;
 import net.igobyjake.creakingrosegold.item.ModItems;
 import net.neoforged.bus.api.IEventBus;
@@ -29,6 +32,7 @@ public class creakingrosegold {
         ModCreativeModeTabs.register(modEventBus);
 
         NeoForge.EVENT_BUS.addListener(creakingrosegold::onIncomingDamage);
+        NeoForge.EVENT_BUS.addListener(creakingrosegold::brewing);
         NeoForge.EVENT_BUS.addListener(creakingrosegold::playerTick);
     }
 
@@ -37,6 +41,12 @@ public class creakingrosegold {
         if (!event.getEntity().level().isClientSide() && event.getEntity().tickCount % SetBonus.CHECK_TICKS == 0) {
             SetBonus.update(event.getEntity());
         }
+    }
+
+    // Potion of Creaking (splash and lingering versions come from the usual gunpowder / dragon's breath).
+    private static void brewing(RegisterBrewingRecipesEvent event) {
+        event.getBuilder().addMix(Potions.AWKWARD, Items.RESIN_BRICK, ModEffects.CREAKING_POTION);
+        event.getBuilder().addMix(ModEffects.CREAKING_POTION, Items.REDSTONE, ModEffects.LONG_CREAKING_POTION);
     }
 
     // Deflect: decided before any damage is applied; a deflected hit is cancelled completely.

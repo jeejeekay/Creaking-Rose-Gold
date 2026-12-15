@@ -15,6 +15,9 @@ public class CrgGameTests {
     @GameTest(structure = ARENA, maxTicks = 100)
     public void deflect(GameTestHelper helper) { CrgChecks.deflect(helper); }
 
+    @GameTest(structure = ARENA, maxTicks = 100)
+    public void potionBrews(GameTestHelper helper) { CrgChecks.potionBrews(helper); }
+
     @GameTest
     public void showcaseLoads(GameTestHelper helper) { CrgChecks.showcaseLoads(helper); }
 }
