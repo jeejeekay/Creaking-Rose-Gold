@@ -1,6 +1,11 @@
 package net.igobyjake.creakingrosegold.gametest;
 
 import net.igobyjake.creakingrosegold.config.CrgConfig;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.alchemy.PotionBrewing;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.alchemy.Potion;
 import net.igobyjake.creakingrosegold.effect.SetBonus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -75,6 +80,18 @@ public final class CrgChecks {
         }
         victim.discard();
         attacker.discard();
+        h.succeed();
+    }
+
+    /** Awkward potion + resin brick brews Creaking; redstone makes it long. */
+    public static void potionBrews(GameTestHelper h) {
+        Holder<Potion> dv = BuiltInRegistries.POTION.get(Identifier.fromNamespaceAndPath(MOD, "creaking")).orElseThrow();
+        Holder<Potion> ldv = BuiltInRegistries.POTION.get(Identifier.fromNamespaceAndPath(MOD, "long_creaking")).orElseThrow();
+        PotionBrewing brewing = h.getLevel().potionBrewing();
+        ItemStack out = brewing.mix(new ItemStack(Items.RESIN_BRICK), PotionContents.createItemStack(Items.POTION, Potions.AWKWARD));
+        h.assertTrue(out.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).is(dv), "awkward + resin brick didn't make creaking");
+        ItemStack longer = brewing.mix(new ItemStack(Items.REDSTONE), out);
+        h.assertTrue(longer.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).is(ldv), "creaking + redstone didn't make the long one");
         h.succeed();
     }
 

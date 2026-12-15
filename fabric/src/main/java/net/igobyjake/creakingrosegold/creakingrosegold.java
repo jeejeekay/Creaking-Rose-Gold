@@ -6,6 +6,9 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.igobyjake.creakingrosegold.config.ConfigFile;
 import net.igobyjake.creakingrosegold.effect.Deflect;
+import net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.Potions;
 import net.igobyjake.creakingrosegold.effect.ModEffects;
 import net.igobyjake.creakingrosegold.effect.SetBonus;
 import net.igobyjake.creakingrosegold.item.ModItemGroups;
@@ -36,6 +39,12 @@ public class creakingrosegold implements ModInitializer {
 
         // Deflect: returning false cancels the hit before any damage (shared code in effect/Deflect).
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> !Deflect.tryDeflect(entity, source));
+
+        // Potion of Creaking (splash and lingering versions come from the usual gunpowder / dragon's breath).
+        FabricBrewingRecipeRegistryBuilder.BUILD.register(builder -> {
+            builder.addMix(Potions.AWKWARD, Items.RESIN_BRICK, ModEffects.CREAKING_POTION);
+            builder.addMix(ModEffects.CREAKING_POTION, Items.REDSTONE, ModEffects.LONG_CREAKING_POTION);
+        });
 
         // "Creaky" effect while the full set is worn (checked twice a second).
         ServerTickEvents.END_SERVER_TICK.register(server -> {

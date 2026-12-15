@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "A": "minecraft:resin_clump",
+    "A": "minecraft:resin_brick",
     "C": "minecraft:pale_oak_log",
     "T": "creakingrosegold:creaking_rose_smithing_template"
   },
