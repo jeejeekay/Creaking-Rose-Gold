@@ -3,16 +3,25 @@
     "humanoid": [
       {
         "texture": "creakingrosegold:creaking_rose_gold"
+      },
+      {
+        "texture": "creakingrosegold:creaking_rose_gold_glint"
       }
     ],
     "humanoid_baby": [
       {
         "texture": "creakingrosegold:creaking_rose_gold"
+      },
+      {
+        "texture": "creakingrosegold:creaking_rose_gold_glint"
       }
     ],
     "humanoid_leggings": [
       {
         "texture": "creakingrosegold:creaking_rose_gold"
+      },
+      {
+        "texture": "creakingrosegold:creaking_rose_gold_glint"
       }
     ]
   }
