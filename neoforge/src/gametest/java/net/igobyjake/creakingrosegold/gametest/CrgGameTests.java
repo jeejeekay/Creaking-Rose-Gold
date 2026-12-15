@@ -18,6 +18,7 @@ public final class CrgGameTests {
         event.register(Registries.TEST_FUNCTION, helper -> {
             helper.register(id("set_bonus"), CrgChecks::setBonus);
             helper.register(id("deflect"), CrgChecks::deflect);
+            helper.register(id("potion_brews"), CrgChecks::potionBrews);
             helper.register(id("showcase_loads"), CrgChecks::showcaseLoads);
         });
     }
