@@ -10,6 +10,13 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.igobyjake.creakingrosegold.client.ArmorShine;
+import net.igobyjake.creakingrosegold.item.ModItems;
+import net.minecraft.client.resources.model.EquipmentClientInfo;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 // Client only: the "Config" button in the Mods list opens NeoForge's built-in settings screen
 // (config/ModConfigs + lang creakingrosegold.configuration.*).
@@ -24,5 +31,17 @@ public class creakingrosegoldclient {
     @SubscribeEvent
     public static void clientTick(ClientTickEvent.Post event) {
         SneakCreak.tick(Minecraft.getInstance());
+    }
+
+    // The worn armor's shine wave (see client/ArmorShine).
+    @SubscribeEvent
+    public static void armorShine(RegisterClientExtensionsEvent event) {
+        event.registerItem(new IClientItemExtensions() {
+            @Override
+            public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type, EquipmentClientInfo.Layer layer, Identifier _default) {
+                return ArmorShine.texture(_default);
+            }
+        }, ModItems.CREAKING_ROSE_GOLDEN_HELMET.get(), ModItems.CREAKING_ROSE_GOLDEN_CHESTPLATE.get(),
+           ModItems.CREAKING_ROSE_GOLDEN_LEGGINGS.get(), ModItems.CREAKING_ROSE_GOLDEN_BOOTS.get());
     }
 }
