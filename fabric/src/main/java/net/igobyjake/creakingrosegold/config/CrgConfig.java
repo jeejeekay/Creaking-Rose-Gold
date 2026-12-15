@@ -14,7 +14,7 @@ public final class CrgConfig {
     public static double deflectChance = 0.25;
     /** The deflect chance is multiplied by this while sneaking (2 = 25% becomes 50%). */
     public static double sneakDeflectMultiplier = 2.0;
-    /** Show the 'Creaking Rosey' effect while the full set is worn. The bonus works either way. */
+    /** Show the 'Creaky' effect while the full set is worn. The bonus works either way. */
     public static boolean setBonusEffect = true;
 
     private CrgConfig() {}

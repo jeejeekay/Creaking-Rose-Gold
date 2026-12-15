@@ -37,7 +37,7 @@ public class creakingrosegold implements ModInitializer {
         // Deflect: returning false cancels the hit before any damage (shared code in effect/Deflect).
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> !Deflect.tryDeflect(entity, source));
 
-        // "Creaking Rosey" effect while the full set is worn (checked twice a second).
+        // "Creaky" effect while the full set is worn (checked twice a second).
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             if (server.getTickCount() % SetBonus.CHECK_TICKS == 0) {
                 server.getPlayerList().getPlayers().forEach(SetBonus::update);
