@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "net.igobyjake.creakingrosegold.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "client": [
+    "EquipmentLayerRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
