@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "creakingrosegold",
   "version": "${version}",
-  "name": "Creaking Rose Gold",
+  "name": "Creaking Rose Gold Equipment",
   "description": "Upgrades Rose Gold Equipment's tools and armor to creaking rose gold: armor that shrugs off hits like a creaking. Requires Rose Gold Equipment.",
   "authors": [
     "igobyjake"
