@@ -1,4 +1,4 @@
-# Gives every Creaking Rose Gold item and builds an armor stand wearing the full set.
+# Gives every Creaking Rose Gold Equipment item and builds an armor stand wearing the full set.
 # Run in a creative test world: /function creakingrosegold:showcase
 give @s creakingrosegold:creaking_rose_gold_ingot
 give @s creakingrosegold:creaking_rose_smithing_template

@@ -20,7 +20,7 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-// Creaking Rose Gold: a sister mod of Rose Gold Equipment (which must be installed too).
+// Creaking Rose Gold Equipment: a sister mod of Rose Gold Equipment (which must be installed too).
 public class creakingrosegold implements ModInitializer {
     public static final String MOD_ID = "creakingrosegold";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
