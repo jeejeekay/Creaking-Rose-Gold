@@ -6,6 +6,7 @@ Upgrade rose gold tools and armor to creaking rose gold in a smithing table.
 - **Smithing template:** found in woodland mansion chests.
 - **Tools and armor:** diamond strength with rose gold's mining speed and enchantability.
 - **Full set: Creaky:** hits from mobs and players sometimes do no damage at all, more often while sneaking.
+- **Potion of Creaking:** awkward potion + resin brick. The deflect without the armor (3:00, or 8:00 with redstone).
 
 Recipes are in JEI / EMI. Settings: Mods -> Creaking Rose Gold Equipment -> Config (Fabric needs Mod Menu + Cloth Config).
 

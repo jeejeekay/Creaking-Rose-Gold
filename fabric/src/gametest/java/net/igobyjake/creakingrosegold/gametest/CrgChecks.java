@@ -1,6 +1,10 @@
 package net.igobyjake.creakingrosegold.gametest;
 
 import net.igobyjake.creakingrosegold.config.CrgConfig;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.alchemy.Potion;
 import net.igobyjake.creakingrosegold.effect.SetBonus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -75,6 +79,14 @@ public final class CrgChecks {
         }
         victim.discard();
         attacker.discard();
+        h.succeed();
+    }
+
+    /** Awkward potion + resin brick brews Creaking (26.3: the brewing recipe file loaded). */
+    public static void potionBrews(GameTestHelper h) {
+        h.assertTrue(BuiltInRegistries.POTION.get(Identifier.fromNamespaceAndPath(MOD, "long_creaking")).isPresent(), "long creaking potion missing");
+        ResourceKey<Recipe<?>> key = ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(MOD, "brewing/potion_awkward_resin_brick"));
+        h.assertTrue(h.getLevel().recipeAccess().byKey(key).isPresent(), "the creaking brewing recipe didn't load");
         h.succeed();
     }
 

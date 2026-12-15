@@ -1,18 +1,17 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "minecraft:resin_clump",
-    "minecraft:resin_clump",
-    "minecraft:resin_clump",
-    "minecraft:resin_clump",
+    "minecraft:resin_brick",
+    "minecraft:resin_brick",
+    "minecraft:resin_brick",
+    "minecraft:resin_brick",
     "rosegoldequipment:rose_gold_ingot",
     "rosegoldequipment:rose_gold_ingot",
     "rosegoldequipment:rose_gold_ingot",
-    "rosegoldequipment:rose_gold_ingot",
-    "minecraft:pale_oak_log"
+    "rosegoldequipment:rose_gold_ingot"
   ],
   "result": {
-    "count": 4,
+    "count": 1,
     "id": "creakingrosegold:creaking_rose_gold_ingot"
   }
 }
