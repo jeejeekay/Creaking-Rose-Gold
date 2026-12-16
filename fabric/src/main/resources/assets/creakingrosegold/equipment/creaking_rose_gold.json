@@ -23,6 +23,16 @@
       {
         "texture": "creakingrosegold:creaking_rose_gold_glint"
       }
+    ],
+    "horse_body": [
+      {
+        "texture": "creakingrosegold:creaking_rose_gold"
+      }
+    ],
+    "nautilus_body": [
+      {
+        "texture": "creakingrosegold:creaking_rose_gold"
+      }
     ]
   }
 }
